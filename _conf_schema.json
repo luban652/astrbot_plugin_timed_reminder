@@ -1,0 +1,53 @@
+{
+  "max_reminders_per_user": {
+    "description": "每个用户允许创建的最大提醒数量限制。",
+    "type": "int",
+    "hint": "防止单个用户创建过多任务占用资源，建议设置为 5-10。",
+    "default": 5
+  },
+  "min_interval_minutes": {
+    "description": "允许设定的最小提醒间隔（分钟）。",
+    "type": "int",
+    "hint": "为了防止消息频率过高导致账号被风控，建议不低于 1 分钟。",
+    "default": 1
+  },
+  "default_timezone": {
+    "description": "插件运行的默认时区。",
+    "type": "string",
+    "hint": "用于 apscheduler 调度任务，通常应与 AstrBot 全局配置保持一致。",
+    "default": "Asia/Shanghai",
+    "options": [
+      "Asia/Shanghai",
+      "Asia/Hong_Kong",
+      "UTC",
+      "America/New_York"
+    ]
+  },
+  "enable_persistence": {
+    "description": "是否开启任务持久化。",
+    "type": "bool",
+    "hint": "开启后，提醒任务将尝试保存到本地存储，机器人重启后可自动恢复任务。若关闭，重启后任务清空。",
+    "default": true
+  },
+  "admin_only_delete_others": {
+    "description": "是否仅允许管理员删除他人的提醒任务。",
+    "type": "bool",
+    "hint": "开启后，普通用户只能删除自己设定的提醒，管理员可以根据 ID 删除任何人的提醒。",
+    "default": true
+  },
+  "reminder_style_template": {
+    "description": "提醒消息的显示模板。",
+    "type": "string",
+    "hint": "自定义发送提醒时的文本格式。可以使用 {{content}} 作为提醒内容的占位符。",
+    "default": "⏰ 定时提醒时间到啦！\n内容：{{content}}",
+    "editor_mode": true,
+    "editor_language": "text"
+  },
+  "log_tasks_on_startup": {
+    "description": "启动时是否在日志中打印已加载的任务列表。",
+    "type": "bool",
+    "hint": "用于调试，在后台日志中确认任务是否成功恢复。",
+    "default": false,
+    "invisible": true
+  }
+}

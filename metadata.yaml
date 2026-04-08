@@ -1,0 +1,5 @@
+name: astrbot_plugin_timed_reminder
+author: luban652
+description: 设定具体时间点及后续循环间隔，在指定时间点自动艾特用户提醒预设内容。
+version: 1.0.0
+repo: https://github.com/luban652/astrbot_plugin_timed_reminder
